@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevCreates | Bespoke Clothier Noida</title>
+    
+    <!-- Fonts: 'Bodoni Moda' (High Fashion) & 'Inter' (Clean Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fashion-black': '#1a1a1a',
+                        'fashion-gray': '#f5f5f7',
+                        'fashion-accent': '#d8cec6' // Soft Beige
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Bodoni Moda', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #ffffff; color: #1a1a1a; overflow-x: hidden; }
+        
+        /* Smooth reveal for images */
+        .reveal-image {
+            clip-path: inset(0 100% 0 0);
+            transition: clip-path 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .reveal-image.active {
+            clip-path: inset(0 0 0 0);
+        }
+
+        .hover-underline-animation {
+            display: inline-block;
+            position: relative;
+        }
+        .hover-underline-animation::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: #1a1a1a;
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+        .hover-underline-animation:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- TOP BAR (Contact Info Subtle) -->
+    <div class="bg-fashion-black text-white text-[10px] uppercase tracking-[0.2em] py-2 text-center">
+        <span>Noida, Uttar Pradesh</span>
+        <span class="mx-4">|</span>
+        <span>Call: +91 9170416977</span>
+    </div>
+
+    <!-- NAVBAR (Minimalist) -->
+    <nav class="sticky top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 transition-all duration-300 px-8 py-6 flex justify-between items-center">
+        <!-- Logo -->
+        <a href="#" class="text-3xl font-serif font-bold tracking-tighter">DevCreates.</a>
+        
+        <!-- Center Links (Hidden on Mobile) -->
+        <div class="hidden md:flex gap-12 text-sm font-medium tracking-wide">
+            <a href="#collections" class="hover-underline-animation">Collections</a>
+            <a href="#bespoke" class="hover-underline-animation">Bespoke</a>
+            <a href="#curator" class="hover-underline-animation">The Curator</a>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-6">
+            <a href="https://wa.me/919170416977" class="hidden md:flex items-center gap-2 text-xs font-bold uppercase tracking-widest hover:text-green-600 transition-colors">
+                <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
+            </a>
+            <button class="md:hidden text-2xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Magazine Layout) -->
+    <header class="relative min-h-[90vh] flex flex-col md:flex-row">
+        <!-- Text Area -->
+        <div class="w-full md:w-[40%] flex flex-col justify-center px-10 md:px-20 py-20 bg-white z-10">
+            <span class="text-xs font-bold uppercase tracking-[0.3em] text-gray-400 mb-6 block fade-in-up">Est. 2024</span>
+            <h1 class="text-6xl md:text-7xl font-serif leading-[1.1] mb-8 fade-in-up">
+                Quiet <br> <i class="font-light">Luxury.</i>
+            </h1>
+            <p class="text-gray-500 mb-10 leading-relaxed max-w-sm fade-in-up">
+                We believe in style that speaks without shouting. Curated fabrics and impeccable tailoring for the gentlemen of Noida.
+            </p>
+            <div class="fade-in-up">
+                <a href="#curator" class="group inline-flex items-center gap-4 text-sm font-bold uppercase tracking-widest">
+                    <span class="w-12 h-[1px] bg-black group-hover:w-20 transition-all duration-300"></span>
+                    Meet DevCreates
+                </a>
+            </div>
+        </div>
+
+        <!-- Image Area -->
+        <div class="w-full md:w-[60%] relative h-[50vh] md:h-auto overflow-hidden bg-fashion-gray">
+            <img src="https://images.unsplash.com/photo-1594938328870-9623159c8c99?q=80&w=2574&auto=format&fit=crop" 
+                 class="absolute inset-0 w-full h-full object-cover parallax-img" alt="Minimalist Fashion">
+        </div>
+    </header>
+
+    <!-- THE CURATOR (Personal Brand Section) -->
+    <section id="curator" class="py-24 bg-fashion-gray relative overflow-hidden">
+        <!-- Artistic Background Element -->
+        <div class="absolute top-0 left-0 text-[20rem] font-serif text-white opacity-40 select-none leading-none -translate-y-20 -translate-x-20">H</div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <!-- Portrait Image -->
+                <div class="w-full md:w-1/2">
+                    <div class="relative w-full max-w-md mx-auto h-[600px]">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1974&auto=format&fit=crop" 
+                             class="w-full h-full object-cover shadow-2xl reveal-trigger" alt="DevCreates Owner">
+                        <!-- Floating Card -->
+                        <div class="absolute -bottom-10 -right-10 bg-white p-8 shadow-xl max-w-xs hidden md:block">
+                            <p class="font-serif italic text-lg mb-2">"Style is a way to say who you are without having to speak."</p>
+                            <p class="text-xs font-bold uppercase tracking-widest mt-4">— DevCreates</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bio Text -->
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-4xl md:text-5xl font-serif mb-8">Curated by <br>DevCreates</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        With a vision to bring world-class tailoring to Noida, DevCreates established this studio to bridge the gap between traditional craftsmanship and modern silhouettes.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Every piece that leaves our store is personally inspected for quality, fit, and finish. We don't just sell clothes; we build wardrobes.
+                    </p>
+                    <div class="flex gap-8 border-t border-gray-300 pt-8 mt-8">
+                        <div>
+                            <span class="block text-3xl font-serif">15+</span>
+                            <span class="text-xs uppercase tracking-widest text-gray-500">Years Exp.</span>
+                        </div>
+                        <div>
+                            <span class="block text-3xl font-serif">2k+</span>
+                            <span class="text-xs uppercase tracking-widest text-gray-500">Happy Clients</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COLLECTIONS (Horizontal Scroll) -->
+    <section id="collections" class="py-24 bg-white">
+        <div class="container mx-auto px-6 mb-12 flex justify-between items-end">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-[0.3em] text-gray-400">Collections</span>
+                <h2 class="text-4xl font-serif mt-2">The Edit</h2>
+            </div>
+            <a href="#" class="hidden md:block text-sm font-bold border-b border-black pb-1">View All</a>
+        </div>
+
+        <!-- Horizontal Scroll Container -->
+        <div class="overflow-x-auto pb-10 hide-scrollbar flex gap-8 px-6 snap-x snap-mandatory">
+            
+            <!-- Card 1 -->
+            <div class="min-w-[85vw] md:min-w-[400px] snap-center group cursor-pointer">
+                <div class="h-[550px] overflow-hidden relative mb-4">
+                    <img src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?q=80&w=2080&auto=format&fit=crop" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Suits">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></div>
+                </div>
+                <h3 class="text-2xl font-serif">Bespoke Suits</h3>
+                <p class="text-sm text-gray-500 mt-1">Italian Wool & Linen</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="min-w-[85vw] md:min-w-[400px] snap-center group cursor-pointer">
+                <div class="h-[550px] overflow-hidden relative mb-4">
+                    <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?q=80&w=1925&auto=format&fit=crop" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Ethnic">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></div>
+                </div>
+                <h3 class="text-2xl font-serif">Ceremonial Wear</h3>
+                <p class="text-sm text-gray-500 mt-1">Sherwanis & Kurtas</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="min-w-[85vw] md:min-w-[400px] snap-center group cursor-pointer">
+                <div class="h-[550px] overflow-hidden relative mb-4">
+                    <img src="https://images.unsplash.com/photo-1571455786673-9d9d6c194f90?q=80&w=2070&auto=format&fit=crop" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Shirts">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></div>
+                </div>
+                <h3 class="text-2xl font-serif">Luxury Shirting</h3>
+                <p class="text-sm text-gray-500 mt-1">Egyptian Cotton</p>
+            </div>
+             <!-- Card 4 -->
+             <div class="min-w-[85vw] md:min-w-[400px] snap-center group cursor-pointer">
+                <div class="h-[550px] overflow-hidden relative mb-4">
+                    <img src="https://images.unsplash.com/photo-1621072118294-e665263d7249?q=80&w=1932&auto=format&fit=crop" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Trousers">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></div>
+                </div>
+                <h3 class="text-2xl font-serif">Casual Trousers</h3>
+                <p class="text-sm text-gray-500 mt-1">Cotton Chinos & more</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BESPOKE SERVICE (Text Heavy, Trust Building) -->
+    <section id="bespoke" class="py-24 bg-fashion-black text-white">
+        <div class="container mx-auto px-6 text-center max-w-3xl">
+            <i class="fa-solid fa-scissors text-3xl mb-8 text-gray-400"></i>
+            <h2 class="text-4xl md:text-5xl font-serif mb-8">The Art of Fitting</h2>
+            <p class="text-gray-400 text-lg leading-relaxed mb-12">
+                "A suit is only as good as its fit." <br><br>
+                Located in the heart of Noida, we offer a private consultation service where we measure, advise, and create garments that are uniquely yours. No rushing, no shortcuts. Just pure craftsmanship.
+            </p>
+            <a href="tel:+919170416977" class="inline-block border border-white px-10 py-4 text-sm font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-colors">
+                Book Appointment
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER (Contact & Map) -->
+    <footer class="bg-white pt-24 pb-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-20">
+                <!-- Left: Info -->
+                <div>
+                    <h2 class="text-8xl font-serif font-bold tracking-tighter mb-12">DevCreates.</h2>
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-widest mb-2 text-gray-400">Visit Us</h4>
+                            <p class="text-lg">Noida, Uttar Pradesh, India</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-widest mb-2 text-gray-400">Contact</h4>
+                            <p class="text-lg"><a href="tel:+919170416977" class="hover:underline">+91 9170416977</a></p>
+                            <p class="text-lg"><a href="mailto:DevCreates@gmail.com" class="hover:underline">DevCreates@gmail.com</a></p>
+                        </div>
+                        <div class="flex gap-4 pt-4">
+                            <a href="#" class="w-10 h-10 border border-gray-200 rounded-full flex items-center justify-center hover:bg-black hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 border border-gray-200 rounded-full flex items-center justify-center hover:bg-black hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://wa.me/919170416977" class="w-10 h-10 border border-gray-200 rounded-full flex items-center justify-center hover:bg-black hover:text-white transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Simple Map -->
+                <div class="h-[400px] bg-gray-100 grayscale hover:grayscale-0 transition-all duration-700">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224346.48129412967!2d77.06889969035102!3d28.52728034389636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce5a43173357b%3A0x37ffce30c87cc03f!2sNoida%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-8 flex justify-between items-center text-xs text-gray-400 uppercase tracking-widest">
+                <p>&copy; 2025 DevCreates Clothier.</p>
+                <p>Designed with Care.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Hero Reveal (Staggered Fade Up)
+        gsap.from(".fade-in-up", {
+            y: 50,
+            opacity: 0,
+            duration: 1.2,
+            stagger: 0.2,
+            ease: "power3.out",
+            delay: 0.2
+        });
+
+        // 2. Parallax Image Effect
+        gsap.to(".parallax-img", {
+            scrollTrigger: {
+                trigger: "header",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            },
+            y: 100, // Move image down slower than scroll
+            ease: "none"
+        });
+
+        // 3. Image Reveal (Clip Path Animation)
+        gsap.utils.toArray('.reveal-trigger').forEach(img => {
+            ScrollTrigger.create({
+                trigger: img,
+                start: "top 75%",
+                onEnter: () => img.style.clipPath = "inset(0 0 0 0)", // Custom CSS handling or GSAP animation
+                // Ideally, use GSAP to animate clip-path for smoother support
+            });
+            
+            // GSAP version of reveal
+            gsap.fromTo(img, 
+                { clipPath: "inset(0 100% 0 0)" },
+                { 
+                    clipPath: "inset(0 0% 0 0)", 
+                    duration: 1.5, 
+                    ease: "power4.out",
+                    scrollTrigger: {
+                        trigger: img,
+                        start: "top 75%"
+                    }
+                }
+            );
+        });
+
+        // 4. Horizontal Scroll Interaction (Optional enhancement)
+        // Just standard horizontal scroll for mobile ease, no complex JS needed there.
+    </script>
+</body>
+</html>
